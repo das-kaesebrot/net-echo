@@ -23,10 +23,10 @@ COPY --from=build requirements.txt .
 RUN python3 -m pip install -r requirements.txt
 
 COPY --chown=1101:1101 resources resources
-COPY --chown=1101:1101 main.py main.py
+COPY --chown=1101:1101 app app
 
 USER net-test
 
 ENV APP_VERSION=${APP_VERSION}
 
-CMD [ "/usr/bin/env", "python3", "-m", "uvicorn", "main:app", "--host", "0.0.0.0" ]
+CMD [ "/usr/bin/env", "python3", "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0" ]
