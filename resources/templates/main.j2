@@ -18,6 +18,7 @@
         <span class="light-mode-hide">Light Mode</span>
     </label>
     <div class="color-scheme-wrapper">
+        <main role="main">
         {% set info = request_info.address_info %}
         Hello <span class="bold blue">{{ info.ip }}</span> port <span class="yellow bold">{{ request_info.client_port }}</span> proto <span class="bold">{{ request_info.http_info.transport_protocol }}</span></br>
         at <span class="bold">{{ request_info.request_time.strftime('%A, %B %-d %Y %X (%Z)') }}</span></span></br>
@@ -57,7 +58,8 @@
                 {% endif %}
             </details>
         </details>
-        <footer>
+        </main>
+        <footer role="contentinfo">
             Powered by <a href="https://github.com/das-kaesebrot/net-echo" target="_blank">net-echo</a> | API docs: <a href="docs">Swagger UI</a>/<a href="redoc">ReDoc</a>/<a href="openapi.json">openapi.json</a>
         </footer>
     </div>
