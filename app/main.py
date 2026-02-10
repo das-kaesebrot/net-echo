@@ -56,6 +56,11 @@ class HttpInfo(BaseModel):
     url: str
     path: str
     query: str = None
+    
+class SslInfo(BaseModel):
+    cipher_suite: str
+    tls_version: str
+    client_cert: str
 
 class RequestInfo(BaseModel):
     address_info: AddressInfo
